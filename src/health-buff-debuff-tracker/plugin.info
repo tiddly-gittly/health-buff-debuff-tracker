@@ -6,6 +6,6 @@
   "plugin-type": "plugin",
   "version": "1.7.4",
   "stability": "STABILITY_2_STABLE",
-  "dependents": ["$:/plugins/linonetwo/hyper-table", "$:/plugins/linonetwo/super-tag", "$:/plugins/kixam/datepicker", "$:/plugins/linonetwo/title-caption"],
+  "dependents": ["$:/plugins/linonetwo/hyper-table", "$:/plugins/linonetwo/super-tag", "$:/plugins/kixam/datepicker", "$:/plugins/linonetwo/title-caption", "$:/plugins/linonetwo/activity-log-tools", "$:/plugins/Gk0Wk/echarts"],
   "list": "readme usage tree changelog"
 }

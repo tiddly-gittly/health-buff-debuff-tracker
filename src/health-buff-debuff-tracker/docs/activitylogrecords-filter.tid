@@ -20,12 +20,12 @@ caption: activitylogrecords[] Filter
 
 |!字段 |!含义 |
 |`title` |人类可读日期（YYYY-MM-DD 或 YYYY-MM-DD HH:MM） |
-|`key` |字典中的原始键名 |
+|`key` |打卡事件 ID |
 |`value` |人类可读值字符串 |
 |`count` |当日/本次的计数（数字） |
 |`timestamp` |ISO 日期字符串，用于排序 |
 
-!! 支持的三种日志格式
+!! 支持的日志格式
 
 !!! 1. daily-count（每日计数）
 
@@ -44,6 +44,10 @@ caption: activitylogrecords[] Filter
 * 键格式：`day-interval{unixMs}` — 最后一次记录的时间戳
 * 值格式：`"d1,d2,..."` — 从键时间向前依次间隔的天数
 * 用途：记录周期性事件（如"每隔 N 天服药一次"）
+
+!!! 4. daily-count-rle（游程编码）
+
+* `1*7` 表示连续七天每天打卡一次。只有日期的记录按天汇总，转换为时间戳后也不显示虚构的时刻。
 
 !! 用法示例
 

@@ -39,7 +39,8 @@ async function main() {
     process.exit(exitCode);
   }
 
-  const serverProcess = spawnCommand('pnpm dev:wiki', {
+  // Keep fixtures in the browser. Writing them into wiki/ triggers a dev-server reload mid-test.
+  const serverProcess = spawnCommand('pnpm dev', {
     stdio: ['ignore', 'pipe', 'pipe'],
     env: process.env,
   });
@@ -77,7 +78,7 @@ async function main() {
     serverProcess.on('error', reject);
     serverProcess.on('exit', (code) => {
       if (!finished) {
-        reject(new Error(`dev:wiki exited before Playwright could start (code ${code ?? 1}).`));
+        reject(new Error(`dev exited before Playwright could start (code ${code ?? 1}).`));
       }
     });
   });

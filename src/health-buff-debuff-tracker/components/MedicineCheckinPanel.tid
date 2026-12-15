@@ -22,7 +22,7 @@ title: $:/plugins/linonetwo/health-buff-debuff-tracker/components/MedicineChecki
             {{$:/core/images/add}} <<lingo MedicineCheckin>>
           </$button>
           <div class="health-buff-debuff-tracker-checkin-minichart">
-            <$echarts $tiddler="$:/plugins/linonetwo/health-buff-debuff-tracker/ViewTemplate/MedicineCheckinMiniChart" logTitle=<<logTitle>> $height="80px" $width="100%"/>
+            <$echarts $tiddler="$:/plugins/linonetwo/activity-log-tools/charts/ActivityTrend.js" logTitle=<<logTitle>> mini="yes" $height="80px" $width="100%"/>
           </div>
         </div>
       </div>
@@ -49,7 +49,7 @@ title: $:/plugins/linonetwo/health-buff-debuff-tracker/components/MedicineChecki
                   <$text text={{{ [<medicineTitle>get[caption]] :else[<medicineTitle>] }}}/>
                 </strong>
                 <span class="health-buff-debuff-tracker-checkin-count">
-                  <$text text=<<todayCount>>/> 次
+                  <$text text=<<todayCount>>/> <<lingo CheckinTimes>>
                 </span>
                 <$button class="health-buff-debuff-tracker-btn-small">
                   <$action-navigate $to=<<logTitle>>/>

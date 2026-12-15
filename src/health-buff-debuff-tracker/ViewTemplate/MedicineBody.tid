@@ -28,10 +28,10 @@ title: $:/plugins/linonetwo/health-buff-debuff-tracker/ViewTemplate/MedicineBody
 
 <div class="health-buff-debuff-tracker-medicine-chart-section">
 
-!!! <<lingo MedicineCheckinHeatmap>>
+!!! <<lingo MedicineCheckinTrend>>
 
 <div class="health-buff-debuff-tracker-heatmap-chart">
-<$echarts $tiddler="$:/plugins/linonetwo/health-buff-debuff-tracker/ViewTemplate/MedicineBodyChart" logTitle=<<logTitle>> $height="200px" $width="100%"/>
+<$echarts $tiddler="$:/plugins/linonetwo/activity-log-tools/charts/ActivityTrend.js" logTitle=<<logTitle>> $height="200px" $width="100%"/>
 </div>
 
 </div>
