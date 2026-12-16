@@ -2,6 +2,7 @@
 
 Name: Health Buff and Debuff Tracker
 ShortName: Health Record
+ActivityLogRecords/Caption: activitylogrecords[] filter
 Description: Keep track of various health issues, medication usage and recovery process. Your personal health archive.
 SetEnded: Set as Ended
 Medicine: Medicine
@@ -37,6 +38,10 @@ EmptyMedicine: No medicine records
 MedicineLogKeyColumn: Timestamp/Key
 MedicineLogValueColumn: Log Data (comma-separated)
 MedicineCheckinTrend: 4-Week Check-in Trend
+CheckinDate: Date
+CheckinData: Data
+CheckinCount: Count
+CheckinTimes: check-ins
 BodyMapSectionTitle: Affected Body Parts
 AggregateBodyMapTitle: Body Parts Overview
 EmptyBodyMap: (No affected body parts yet)
@@ -86,3 +91,5 @@ BodyPart/56459004L: Left Foot
 BodyPartSeparator: , 
 BodyParts: Body Parts
 Columns/BodyParts: Affected Body Parts
+CalendarSource/Caption: Medicine check-ins
+CalendarSource/Description: Show medicine check-in times and daily counts. Click an event to open its log.

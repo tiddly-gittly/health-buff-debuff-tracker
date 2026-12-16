@@ -2,6 +2,7 @@
 
 Name: 健康增益和减益追踪器
 ShortName: 健康记录
+ActivityLogRecords/Caption: activitylogrecords[] 筛选器
 Description: 记录各种健康问题、药物使用情况和恢复过程。你的个人健康存档。
 SetEnded: 设为结束
 Medicine: 药物
@@ -40,6 +41,10 @@ EmptyMedicine: 暂无药物记录
 MedicineLogKeyColumn: 时间戳/键值
 MedicineLogValueColumn: 日志数据（逗号分隔）
 MedicineCheckinTrend: 近四周打卡趋势
+CheckinDate: 日期
+CheckinData: 数据
+CheckinCount: 次数
+CheckinTimes: 次
 Configs/Caption: 状态追踪器
 Configs/Description: 自定义插件行为，让健康增减益追踪器为您提供最佳服务。
 Configs/BodyMap/Caption: 身体映射图 (Body Map)
@@ -85,3 +90,5 @@ BodyPart/56459004L: 左脚
 BodyPartSeparator: 、
 BodyParts: 身体部位
 Columns/BodyParts: 影响部位
+CalendarSource/Caption: 药物打卡
+CalendarSource/Description: 显示药物的打卡时间和每日次数，点击打开打卡日志。
