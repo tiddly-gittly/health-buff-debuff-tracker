@@ -2,6 +2,7 @@
 
 Name: Health Buff and Debuff Tracker
 ShortName: Health Record
+ActivityLogRecords/Caption: activitylogrecords[] filter
 Description: Keep track of various health issues, medication usage and recovery process. Your personal health archive.
 SetEnded: Set as Ended
 Medicine: Medicine

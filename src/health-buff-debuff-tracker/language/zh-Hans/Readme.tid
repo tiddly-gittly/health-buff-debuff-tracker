@@ -10,6 +10,8 @@ title: $:/plugins/linonetwo/health-buff-debuff-tracker/language/zh-Hans/Readme
 
 !! 日历中的药物打卡
 
+历史记录表格使用 [[activitylogrecords 筛选器|$:/plugins/linonetwo/health-buff-debuff-tracker/docs/activitylogrecords-filter]]。
+
 安装日历插件和活动日志工具后，药物打卡会自动出现在日历中。在控制面板 → 设置 → 日历 → 日历数据源中，可以勾选或关闭“药物打卡”。
 
 数据源条目使用 `$:/tags/Calendar/EventSource` 标签注册，筛选器为：

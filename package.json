@@ -19,9 +19,9 @@
     "new": "tiddlywiki-plugin-dev new",
     "build:library": "npm run clean && tiddlywiki-plugin-dev build --library --output dist/library",
     "publish:offline": "npm run clean && tiddlywiki-plugin-dev publish --offline",
-    "test:playwright": "node scripts/run-playwright-with-dev-wiki.mjs",
-    "test:playwright:headed": "node scripts/run-playwright-with-dev-wiki.mjs --headed",
-    "test:playwright:debug": "node scripts/run-playwright-with-dev-wiki.mjs --debug"
+    "test:playwright": "playwright test",
+    "test:playwright:headed": "playwright test --headed",
+    "test:playwright:debug": "playwright test --debug"
   },
   "engines": {
     "node": ">=20"
