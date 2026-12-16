@@ -13,7 +13,7 @@ concurrency:
 
 jobs:
   e2e:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     timeout-minutes: 20
     env:
       FORCE_JAVASCRIPT_ACTIONS_TO_NODE24: true
@@ -25,12 +25,12 @@ jobs:
       - name: Install Node.js
         uses: actions/setup-node@v6
         with:
-          node-version: lts/*
+          node-version: '24'
 
       - name: Setup pnpm
         uses: pnpm/action-setup@v6
         with:
-          version: latest
+          version: '11.8.0'
           run_install: false
 
       - name: Get pnpm store directory
@@ -50,14 +50,27 @@ jobs:
       - name: Install dependencies
         run: pnpm install
 
-      - name: Install Playwright browser
+      - name: Get Playwright version
+        id: pw-version
+        run: |
+          version=$(pnpm exec playwright --version)
+          echo "version=$version" >> "$GITHUB_OUTPUT"
+
+      - name: Cache Playwright browsers
+        uses: actions/cache@v5
+        with:
+          path: ~/.cache/ms-playwright
+          key: ${{ runner.os }}-${{ runner.arch }}-playwright-firefox-${{ steps.pw-version.outputs.version }}
+
+      - name: Install Playwright browsers and system dependencies
+        timeout-minutes: 10
         run: pnpm exec playwright install --with-deps firefox
 
       - name: Run Playwright tests
         run: pnpm test:playwright
 
       - name: Upload Playwright report
-        if: always()
+        if: always() && hashFiles('playwright-report/**') != ''
         uses: actions/upload-artifact@v7
         with:
           name: playwright-report
