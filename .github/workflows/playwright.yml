@@ -30,7 +30,7 @@ jobs:
       - name: Setup pnpm
         uses: pnpm/action-setup@v6
         with:
-          version: latest
+          version: '11.8.0'
           run_install: false
 
       - name: Get pnpm store directory
@@ -70,7 +70,7 @@ jobs:
         run: pnpm test:playwright
 
       - name: Upload Playwright report
-        if: always()
+        if: always() && hashFiles('playwright-report/**') != ''
         uses: actions/upload-artifact@v7
         with:
           name: playwright-report
