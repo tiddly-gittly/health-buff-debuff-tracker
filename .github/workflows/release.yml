@@ -41,12 +41,12 @@ jobs:
       - name: Install Node.js
         uses: actions/setup-node@v6
         with:
-          node-version: lts/*
+          node-version: '24'
 
       - name: Setup pnpm
         uses: pnpm/action-setup@v6
         with:
-          version: 'latest'
+          version: '11.8.0'
           run_install: false
 
       - name: Cache dependencies
@@ -64,7 +64,20 @@ jobs:
       - name: Install Dependencies
         run: pnpm install
 
-      - name: Install Playwright browser
+      - name: Get Playwright version
+        id: pw-version
+        run: |
+          version=$(pnpm exec playwright --version)
+          echo "version=$version" >> "$GITHUB_OUTPUT"
+
+      - name: Cache Playwright browsers
+        uses: actions/cache@v5
+        with:
+          path: ~/.cache/ms-playwright
+          key: ${{ runner.os }}-${{ runner.arch }}-playwright-firefox-${{ steps.pw-version.outputs.version }}
+
+      - name: Install Playwright browsers and system dependencies
+        timeout-minutes: 10
         run: pnpm exec playwright install --with-deps firefox
 
       - name: Run tests
@@ -74,7 +87,7 @@ jobs:
         run: pnpm run build
 
       - name: Create Release
-        uses: softprops/action-gh-release@v2
+        uses: softprops/action-gh-release@v3
         if: startsWith(github.ref, 'refs/tags/')
         with:
           files: |
