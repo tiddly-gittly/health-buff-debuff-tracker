@@ -1,5 +1,5 @@
 title: $:/plugins/linonetwo/health-buff-debuff-tracker/ViewTemplate/MedicineBodyFilter
 tags: $:/tags/ViewTemplateBodyFilter
-list-before: $:/config/ViewTemplateBodyFilters/default
+list-before: $:/config/ViewTemplateBodyFilters/system
 
 [tag[$:/tags/HealthTracker/Medicine]then[$:/plugins/linonetwo/health-buff-debuff-tracker/ViewTemplate/MedicineBody]]

@@ -1,0 +1,23 @@
+title: $:/plugins/linonetwo/health-buff-debuff-tracker/components/MedicineHistoryTable
+
+\parameters (log, height)
+\procedure lingo-base() $:/plugins/linonetwo/health-buff-debuff-tracker/language/
+\procedure activity-log-columns()
+[
+  {"field":"title","title":"<<lingo CheckinDate>>","width":200,"sort":true},
+  {"field":"value","title":"<<lingo CheckinData>>","width":"auto"},
+  {"field":"count","title":"<<lingo CheckinCount>>","width":80,"sort":"number"}
+]
+\end
+
+<div class="health-buff-debuff-tracker-dynamic-table">
+<$wikify name="columns" text=<<activity-log-columns>>>
+<$basic-table
+  records={{{ [<log>activitylogrecords[]] }}}
+  columns=<<columns>>
+  width="100%"
+  height=<<height>>
+  search="search-bar-top"
+/>
+</$wikify>
+</div>

@@ -42,7 +42,7 @@
   border-radius: 8px;
   background: transparent;
   transition: all 0.3s ease;
-  min-height: 50px;
+  min-height: 84px;
   display: flex;
 }
 
@@ -62,7 +62,7 @@
   color: inherit !important;
   fill: currentColor;
   width: 100%;
-  height: 100%;
+  align-self: stretch;
   position: relative;
   z-index: 2;
   padding: 1em;
@@ -73,7 +73,7 @@
   align-items: center;
   justify-content: center;
   gap: 0.5em;
-  white-space: nowrap;
+  white-space: normal;
 }
 
 .health-buff-debuff-tracker-checkin-minichart {

@@ -1,0 +1,39 @@
+title: $:/plugins/linonetwo/health-buff-debuff-tracker/language/en-GB/ActivityLogRecords
+
+! `activitylogrecords[]` filter
+
+For each activity log, `activitylogrecords[]` returns a JSON array of check-ins, newest first. Pass it to the `records` attribute of `$basic-table`. The table's `filter` attribute expects tiddler titles, but a log's dictionary keys are not tiddlers.
+
+!! Row fields
+
+|Field|Meaning|h
+|`title`|Local date (`YYYY-MM-DD`) or date and time (`YYYY-MM-DD HH:mm`)|
+|`key`|Event ID from `activityevents[]`|
+|`value`|Daily count or Unix timestamp in milliseconds, as a string|
+|`count`|Number of check-ins that day, or 1 for a timed check-in|
+|`timestamp`|ISO date for an all-day entry or UTC date and time for a timed entry|
+
+!! Log formats
+
+Activity Log Tools reads the `activity-log-type` field. The table and the `activityevents[]` calendar filter share the same check-in history for all four formats.
+
+* `daily-count`: counts from oldest to newest. `8,3,3` covers three days ending on the date in the key.
+* `daily-count-rle`: consecutive equal counts share a run. `1*7` means one check-in per day for seven days.
+* `date`: one Unix timestamp in milliseconds per check-in.
+* `day-interval`: gaps between check-ins in days, relative to the last timestamp in the key.
+
+Date-only history stays all-day when converted to timestamps or intervals.
+
+!! Example
+
+Place this table in the log's view template:
+
+```wikitext
+<$basic-table
+  records={{{ [<currentTiddler>activitylogrecords[]] }}}
+  columns='[{"field":"title","title":"Date","sort":true},{"field":"value","title":"Data"},{"field":"count","title":"Count","sort":"number"}]'
+  width="100%"
+  height="420px"
+  search="search-bar-top"
+/>
+```

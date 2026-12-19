@@ -1,30 +1,8 @@
 title: $:/plugins/linonetwo/health-buff-debuff-tracker/ViewTemplate/MedicineCheckinLogBody
-\import [[$:/plugins/linonetwo/health-buff-debuff-tracker/filters/medicine-checkin]]
+
 \whitespace trim
 
 \procedure lingo-base() $:/plugins/linonetwo/health-buff-debuff-tracker/language/
-
-\procedure activity-log-columns()
-[
-  {
-    "field": "title",
-    "title": "日期",
-    "width": 200,
-    "sort": true
-  },
-  {
-    "field": "value",
-    "title": "数据",
-    "width": "auto"
-  },
-  {
-    "field": "count",
-    "title": "次数",
-    "width": 80,
-    "sort": "number"
-  }
-]
-\end
 
 <$let medicineTitle={{{ [<currentTiddler>removeprefix[$:/plugins/linonetwo/health-buff-debuff-tracker/medicine-checkin-log/]] }}}>
 
@@ -36,22 +14,14 @@ title: $:/plugins/linonetwo/health-buff-debuff-tracker/ViewTemplate/MedicineChec
   </div>
 </div>
 
-<$list filter="[<currentTiddler>get[activity-log-type]match[daily-count]]" variable="ignore">
+<$transclude $tiddler="$:/plugins/linonetwo/activity-log-tools/ViewTemplate/ActivityLogToolbar"/>
+
 <div class="health-buff-debuff-tracker-panel-subheading"><<lingo MedicineCheckinTrend>></div>
 <div class="health-buff-debuff-tracker-heatmap-chart">
-<$echarts $tiddler="$:/plugins/linonetwo/health-buff-debuff-tracker/ViewTemplate/MedicineBodyChart" logTitle=<<currentTiddler>> $height="200px" $width="100%"/>
+<$echarts $tiddler="$:/plugins/linonetwo/activity-log-tools/charts/ActivityTrend.js" logTitle=<<currentTiddler>> $height="200px" $width="100%"/>
 </div>
-</$list>
 
-<div class="health-buff-debuff-tracker-dynamic-table">
-<$basic-table
-  records={{{ [<currentTiddler>activitylogrecords[]] }}}
-  columns=<<activity-log-columns>>
-  width="100%"
-  height="420px"
-  search="search-bar-top"
-/>
-</div>
+<$transclude $tiddler="$:/plugins/linonetwo/health-buff-debuff-tracker/components/MedicineHistoryTable" log=<<currentTiddler>> height="420px"/>
 
 </div>
 

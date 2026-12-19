@@ -1,4 +1,4 @@
-﻿title: $:/plugins/linonetwo/health-buff-debuff-tracker/components/MedicineCheckinPanel
+title: $:/plugins/linonetwo/health-buff-debuff-tracker/components/MedicineCheckinPanel
 
 \import [[$:/plugins/linonetwo/health-buff-debuff-tracker/filters/medicine-checkin]]
 \import [[$:/plugins/linonetwo/health-buff-debuff-tracker/filters/health]]
@@ -10,52 +10,60 @@
 
 <div class="health-buff-debuff-tracker-panel-subheading"><<lingo MedicineCheckin>></div>
 <div class="health-buff-debuff-tracker-checkin-buttons">
+  <$wikify name="historyTooltip" text="<<lingo OpenHistory>>">
+  <$wikify name="checkinLabel" text="<<lingo MedicineCheckin>>">
   <$list filter=<<get-all-medicine>> variable="currentMedicine">
-    <$let logTitle={{{ [<currentMedicine>addprefix[$:/plugins/linonetwo/health-buff-debuff-tracker/medicine-checkin-log/]] }}}>
-      <div class="health-buff-debuff-tracker-checkin-card">
-        <$button class="health-buff-debuff-tracker-checkin-btn">
-          <$action-add-activity-to-log $logTitle=<<logTitle>> $logType="daily-count" />
-          <$transclude $tiddler={{{ [<currentMedicine>get[icon]] }}} $mode="inline"/> <$text text={{{ [<currentMedicine>get[caption]] :else[<currentMedicine>] }}}/>
-        </$button>
-        <div class="health-buff-debuff-tracker-checkin-minichart">
-          <$echarts $tiddler="$:/plugins/linonetwo/health-buff-debuff-tracker/ViewTemplate/MedicineCheckinMiniChart" logTitle=<<logTitle>> $height="100%" $width="100%"/>
+    <$let logTitle={{{ [<currentMedicine>addprefix[$:/plugins/linonetwo/health-buff-debuff-tracker/medicine-checkin-log/]] }}} medicineLabel={{{ [<currentMedicine>get[caption]] :else[<currentMedicine>] }}}>
+      <div>
+        <$link to=<<logTitle>> tooltip=<<historyTooltip>>>
+          <$transclude $tiddler={{{ [<currentMedicine>get[icon]] }}} $mode="inline"/> <$text text=<<medicineLabel>>/>
+        </$link>
+        <div class="health-buff-debuff-tracker-checkin-card">
+          <$button class="health-buff-debuff-tracker-checkin-btn" aria-label=`$(checkinLabel)$: $(medicineLabel)$`>
+            <$action-add-activity-to-log $logTitle=<<logTitle>> $logType="daily-count" />
+            {{$:/core/images/add}} <<checkinLabel>>
+          </$button>
+          <div class="health-buff-debuff-tracker-checkin-minichart">
+            <$echarts $tiddler="$:/plugins/linonetwo/activity-log-tools/charts/ActivityTrend.js" logTitle=<<logTitle>> mini="yes" $height="80px" $width="100%"/>
+          </div>
         </div>
       </div>
     </$let>
   </$list>
+  </$wikify>
+  </$wikify>
 </div>
 
 <div class="health-buff-debuff-tracker-panel-subheading"><<lingo TodayMedicineCheckinDetails>></div>
 <div class="health-buff-debuff-tracker-checkin-details">
   <$let activeCheckinCount={{{ [subfilter<get-all-checkin-logs>medicinecheckinstat[today]sum[]] }}}>
-    <$list filter="[<activeCheckinCount>match[0]]" variable="ignore">
+    <% if [<activeCheckinCount>match[0]] %>
       <div class="health-buff-debuff-tracker-empty-state">
         <$transclude $tiddler="$:/plugins/linonetwo/health-buff-debuff-tracker/icons/EmptyBox" size="3rem"/>
         <span><<lingo NoMedicineCheckinHistory>></span>
       </div>
-    </$list>
-    <$list filter="[<activeCheckinCount>!match[0]]" variable="ignore">
+    <% else %>
       <$list filter=<<get-all-checkin-logs>> variable="logTitle">
         <$let medicineTitle={{{ [<logTitle>removeprefix[$:/plugins/linonetwo/health-buff-debuff-tracker/medicine-checkin-log/]] }}}>
           <$let todayCount={{{ [<logTitle>medicinecheckinstat[today]] }}}>
-            <$list filter={{{ [<todayCount>!match[0]!is[blank]] }}}>
+            <% if [<todayCount>!match[0]!is[blank]] %>
               <div class="health-buff-debuff-tracker-medicine-log-item">
                 <strong>
                   <$text text={{{ [<medicineTitle>get[caption]] :else[<medicineTitle>] }}}/>
                 </strong>
                 <span class="health-buff-debuff-tracker-checkin-count">
-                  <$text text=<<todayCount>>/> 次
+                  <$text text=<<todayCount>>/>&#32;<<lingo CheckinTimes>>
                 </span>
                 <$button class="health-buff-debuff-tracker-btn-small">
                   <$action-navigate $to=<<logTitle>>/>
                   <<lingo OpenHistory>>
                 </$button>
               </div>
-            </$list>
+            <% endif %>
           </$let>
         </$let>
       </$list>
-    </$list>
+    <% endif %>
   </$let>
 </div>
 
