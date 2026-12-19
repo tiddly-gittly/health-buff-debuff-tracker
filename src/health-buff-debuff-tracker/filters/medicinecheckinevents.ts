@@ -14,7 +14,9 @@ export const medicinecheckinevents = ((source, { operands, suffix }) => {
       start,
       end,
     });
-    results.push(...$tw.wiki.filterTiddlers(`[<log>activityevents${mode}<start>,<end>,<label>]`, widget));
+    for (const record of $tw.wiki.filterTiddlers(`[<log>activityevents${mode}<start>,<end>,<label>]`, widget)) {
+      results.push(record);
+    }
   });
   return results;
 }) satisfies IFilterOperator;

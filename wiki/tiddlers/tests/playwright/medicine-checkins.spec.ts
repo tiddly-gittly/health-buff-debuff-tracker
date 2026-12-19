@@ -32,7 +32,10 @@ test('medicine history opens before the first check-in and supplies calendar rec
   const panel = page.locator('[data-tiddler-title="Medicine Test Panel"]');
   const link = panel.getByRole('link', { name: 'Medicine M' });
   const card = link.locator('..');
+  await expect(link).toHaveAttribute('title', /Open History|打开历史|查看历史/);
+  await expect(card.getByRole('button', { name: /Medicine M/ })).toBeVisible();
   await expect(card.locator('canvas')).toBeVisible();
+  expect(await card.locator('.health-buff-debuff-tracker-checkin-card').evaluate(element => element.clientHeight >= element.querySelector('canvas')!.clientHeight)).toBe(true);
   await link.click();
   const history = page.locator(`[data-tiddler-title="${log}"]`);
   await expect(history.locator('.health-buff-debuff-tracker-medicine-history-panel')).toBeVisible();
@@ -59,4 +62,6 @@ test('medicine history opens before the first check-in and supplies calendar rec
   expect(await events()).toMatchObject([{ allDay: true }, { allDay: false }]);
   const rows = await page.evaluate(title => $tw.wiki.filterTiddlers(`[[${title}]activitylogrecords[]]`)[0], log);
   expect(JSON.parse(rows)).toMatchObject([{ title: expect.stringMatching(/ \d\d:\d\d$/) }, { title: expect.stringMatching(/^\d{4}-\d\d-\d\d$/) }]);
+  await page.evaluate(title => $tw.wiki.addTiddler({ title: '$:/StoryList', list: [title] }), medicine);
+  await expect(page.locator('.health-buff-debuff-tracker-medicine-view-body .health-buff-debuff-tracker-dynamic-table canvas').first()).toBeVisible();
 });

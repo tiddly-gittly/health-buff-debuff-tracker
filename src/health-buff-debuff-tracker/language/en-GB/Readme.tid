@@ -14,7 +14,7 @@ User data will be saved in the local-first way for privacy, the interface will b
 
 The history table uses the [[activitylogrecords filter|$:/plugins/linonetwo/health-buff-debuff-tracker/docs/activitylogrecords-filter]].
 
-With Calendar and Activity Log Tools installed, medicine check-ins appear on the calendar automatically. Select or clear Medicine check-ins in Control Panel → Settings → Calendar → Calendar data sources.
+Upgrade Activity Log Tools to 0.3.0 or later before installing this version. With Calendar 2.7.0 or later, medicine check-ins appear on the calendar automatically. Select or clear Medicine check-ins in Control Panel → Settings → Calendar → Calendar data sources.
 
 The source is registered with the `$:/tags/Calendar/EventSource` tag and uses this filter:
 
